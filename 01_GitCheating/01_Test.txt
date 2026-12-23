@@ -1,0 +1,1 @@
+Checking If i connect git to wsl successfully.
