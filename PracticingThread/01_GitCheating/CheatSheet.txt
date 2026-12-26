@@ -1,0 +1,8 @@
+git add .
+git commit -m "Annonymus."
+git push
+
+git pull:
+git init
+git remote add origin https://github.com/BlahBlahBlah
+git pull origin main

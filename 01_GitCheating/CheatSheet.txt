@@ -1,3 +1,0 @@
-git add .
-git commit -m "Maine kuchh Karr baitha."
-git push
