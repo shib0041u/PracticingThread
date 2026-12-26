@@ -1,0 +1,19 @@
+   NEW ──start()──► RUNNABLE ◄─────────┐
+                       │               │
+         ┌─────────────┼─────────────┐ │ (lock acquired /
+         ▼             ▼             ▼ │  notify / timeout)
+      BLOCKED       WAITING    TIMED_WAITING
+         └─────────────┴─────────────┘ │
+                       │ (run() ends)
+                       ▼
+                  TERMINATED
+
+
+The 6 Thread States
+NEW — The thread object is created (new Thread(...)), but start() hasn't been called yet.
+RUNNABLE — start() has been called. The thread is either actively executing or sitting in the OS scheduler's ready queue waiting for CPU time. (Java does not separate "Ready" and "Running" into different enum states.)
+BLOCKED — The thread is paused waiting to acquire a monitor lock (e.g., entering a synchronized block that another thread currently holds).
+WAITING — The thread is paused indefinitely waiting for another thread to perform a specific action (e.g., wait(), join() without a timeout).
+TIMED_WAITING — Same as WAITING, except with a time limit (e.g., Thread.sleep(ms), wait(ms), join(ms)).
+TERMINATED — The thread's run() method has finished (or exited due to an uncaught exception). Calling start() again here throws IllegalThreadStateException.
+
